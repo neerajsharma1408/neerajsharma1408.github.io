@@ -1,0 +1,7 @@
+'use strict';
+const toggle=document.querySelector('.menu-toggle'),nav=document.querySelector('#navigation');
+if(toggle&&nav){toggle.addEventListener('click',()=>{const open=toggle.getAttribute('aria-expanded')!=='true';toggle.setAttribute('aria-expanded',String(open));nav.classList.toggle('open',open)});document.addEventListener('keydown',e=>{if(e.key==='Escape'){toggle.setAttribute('aria-expanded','false');nav.classList.remove('open')}})}
+const search=document.querySelector('#publication-search'),items=[...document.querySelectorAll('#publication-list .publication')],filters=[...document.querySelectorAll('[data-filter]')];let type='all';
+function update(){const terms=(search?.value||'').toLowerCase().trim().split(/\s+/).filter(Boolean);let count=0;for(const item of items){const visible=(type==='all'||item.dataset.kind===type)&&terms.every(t=>item.textContent.toLowerCase().includes(t));item.hidden=!visible;if(visible)count++}const countEl=document.querySelector('#result-count'),empty=document.querySelector('#empty-results');if(countEl)countEl.textContent=count+' publication'+(count===1?'':'s');if(empty)empty.hidden=count!==0}
+search?.addEventListener('input',update);filters.forEach(b=>b.addEventListener('click',()=>{type=b.dataset.filter;filters.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));update()}));
+document.querySelector('#print-cv')?.addEventListener('click',()=>window.print());
